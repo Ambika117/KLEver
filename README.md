@@ -50,7 +50,7 @@ To get a local copy up and running, follow these simple steps.
 
 1.  **Clone the repo:**
     ```sh
-    git clone https://github.com/Iqraaaakhan/KLEver.git
+    git clone https://github.com/KLEver.git
     ```
 2.  **Set up the database:**
     *   Create a new MySQL database named `klever_db`.
