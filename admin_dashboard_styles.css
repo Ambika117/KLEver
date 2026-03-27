@@ -1,0 +1,379 @@
+
+    /* This CSS creates a professional two-column layout */
+    body { background-color: #f4f7f6; font-family: 'Poppins', sans-serif; margin: 0; }
+    .admin-wrapper { display: flex; }
+    .sidebar { width: 250px; background: #322C2B; color: #E4C59E; min-height: 100vh; position: fixed; display: flex; flex-direction: column; }
+    .sidebar-header { text-align: center; padding: 1.5rem 0; margin: 0; font-family: 'Lora', serif; border-bottom: 1px solid #444; font-size: 1.8rem; }
+    .sidebar-nav { list-style: none; padding: 0; margin-top: 1rem; }
+    .sidebar-nav li a { color: #E4C59E; text-decoration: none; display: flex; align-items: center; padding: 1rem; transition: background-color 0.3s, color 0.3s; font-size: 1rem; }
+    .sidebar-nav li.active a, .sidebar-nav li a:hover { background-color: #803D3B; color: #fff; }
+    .sidebar-nav li a i { margin-right: 1rem; width: 20px; text-align: center; }
+    .logout-link { margin-top: auto; border-top: 1px solid #444; } /* Pushes logout to the bottom */
+    
+    .main-content { margin-left: 250px; /* Makes space for the fixed sidebar */ flex-grow: 1; padding: 2rem; }
+    .main-content h1 { margin-top: 0; color: #322C2B; }
+    table { width: 100%; border-collapse: collapse; box-shadow: 0 4px 15px rgba(0,0,0,0.08); background: #fff; border-radius: 8px; overflow: hidden; font-size: 0.9rem; }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+    th { background-color: #AF8260; color: white; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+    td ul { padding-left: 20px; margin: 0; }
+    .status-pending { color: #d9822b; font-weight: bold; }
+    .status-preparing { color: #007bff; font-weight: bold; }
+    .status-completed { color: #28a745; font-weight: bold; }
+    .update-form { display: flex; align-items: center; gap: 8px; }
+    .update-form select, .update-form button { padding: 5px; border-radius: 4px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif; }
+    .update-form button { background-color: #803D3B; color: white; cursor: pointer; font-weight: 600; }
+  
+    /* Add these new styles to your admin_dashboard_styles.css file */
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.page-description {
+    color: #555;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+}
+
+.item-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.status-available { color: #28a745; font-weight: bold; }
+.status-unavailable { color: #dc3545; font-weight: bold; }
+
+.actions a {
+    text-decoration: none;
+    margin-right: 10px;
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+.actions a:hover {
+    transform: scale(1.05);
+}
+
+.btn-action.btn-edit { background-color: #007bff; color: white; }
+.btn-action.btn-delete { background-color: #dc3545; color: white; }
+
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 0.6rem 1rem;
+    border-radius: 5px;
+    font-weight: 600;
+}
+.btn-success { background-color: #28a745; }
+
+/* Add these styles to the end of admin_dashboard_styles.css */
+
+/* This style will apply to the entire row for an inactive item */
+.inactive-row {
+    opacity: 0.5; /* Makes the row semi-transparent */
+    background-color: #f8f9fa; /* A light grey background */
+}
+.inactive-row strong {
+    text-decoration: line-through; /* Puts a line through the item name */
+}
+
+/* Style for the new Restore button */
+.btn-restore {
+    background-color: #28a745; /* A nice green for a positive action */
+    color: white;
+}
+/* Add these styles to the end of admin_dashboard_styles.css */
+
+.new-order-banner {
+    background-color: #28a745; /* A nice, attention-grabbing green */
+    color: white;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+    animation: fadeInDown 0.5s ease;
+}
+
+.new-order-banner a {
+    color: white;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* A simple animation for the banner appearing */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* --- ADMIN DASHBOARD ANALYTICS CARDS --- */
+.stat-cards-container {
+    display: grid;
+    /* This is the key to responsiveness: it creates as many columns as can fit (min 200px) */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+/* Unique colors for each card for better visual distinction */
+.stat-icon.sales { background-color: #28a745; } /* Green */
+.stat-icon.orders { background-color: #007bff; } /* Blue */
+.stat-icon.top-item { background-color: #ffc107; } /* Yellow */
+.stat-icon.users { background-color: #17a2b8; } /* Teal */
+
+.stat-info p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-info h3 {
+    margin: 0.25rem 0 0 0;
+    color: #343a40;
+    font-size: 1.75rem;
+}
+/* --- ADMIN REPORTS PAGE STYLES --- */
+.reports-grid {
+    display: grid;
+    /* Responsive Grid: On large screens, two columns. On small screens, they stack. */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.report-card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.report-card h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #322C2B;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.75rem;
+}
+
+.chart-container {
+    /* We need to give the chart container a height */
+    height: 400px; 
+}
+
+.top-customers-list table {
+    box-shadow: none; /* Remove the double shadow */
+}
+
+.top-customers-list th {
+    background-color: #f8f9fa; /* A lighter header for this internal table */
+    color: #333;
+}
+/* --- REAL-TIME ORDER ROW ANIMATION --- */
+@keyframes fadeIn {
+    from {
+        background-color: #d4edda; /* A light green highlight */
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        background-color: #fff; /* Fade back to the normal white */
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply the animation to the new row class we added in the PHP */
+.new-order-row {
+    animation: fadeIn 1.5s ease-out;
+}
+/* --- REAL-TIME ORDER ROW HIGHLIGHT ANIMATION --- */
+@keyframes fadeInHighlight {
+    0% {
+        background-color: #d4edda; /* Start with a light green highlight */
+    }
+    80% {
+        background-color: #d4edda; /* Hold the highlight for most of the duration */
+    }
+    100% {
+        background-color: transparent; /* Fade back to the normal transparent background */
+    }
+}
+
+/* Apply the animation to the new row class from your PHP script */
+.new-order-row-animation {
+    animation: fadeInHighlight 3s ease-out;
+}
+/* --- KITCHEN DISPLAY SYSTEM (KDS) STYLES --- */
+.kds-container {
+    display: flex;
+    gap: 2rem;
+    height: calc(100vh - 150px); /* Full viewport height minus header/padding */
+    overflow-y: hidden;
+}
+
+.kds-column {
+    flex: 1;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.kds-column-header {
+    padding: 1rem;
+    background-color: #322C2B; /* Your sidebar color */
+    color: #E4C59E; /* Your sidebar text color */
+    border-bottom: 3px solid #AF8260; /* Your theme accent */
+}
+
+.kds-column-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.kds-column-body {
+    padding: 1rem;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.kds-order-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-left: 5px solid #d9822b; /* Orange for Pending */
+}
+
+#preparing-col .kds-order-card {
+    border-left-color: #007bff; /* Blue for Preparing */
+}
+
+.kds-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.75rem;
+}
+
+.kds-card-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #322C2B;
+}
+
+.kds-card-header span {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.kds-item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+.kds-item-list li {
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    color: #333;
+}
+
+.kds-item-list li strong {
+    color: #000;
+    margin-right: 0.5rem;
+}
+
+.kds-card-footer {
+    text-align: right;
+}
+
+.btn-kds-action {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-kds-action:hover {
+    transform: scale(1.02);
+}
+
+.btn-kds-action.start-prep {
+    background-color: #ffc107; /* Yellow */
+    color: #212529;
+}
+
+.btn-kds-action.mark-ready {
+    background-color: #28a745; /* Green */
+}
+
+/* Responsive styles for tablets/smaller screens */
+@media (max-width: 992px) {
+    .kds-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .kds-column {
+        min-height: 400px; /* Ensure columns have some height when stacked */
+    }
+}
